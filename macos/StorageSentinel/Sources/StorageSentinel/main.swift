@@ -77,8 +77,8 @@ enum Inspector {
         let rv = try? root.resourceValues(forKeys: keys)
         let total = Int64(rv?.volumeTotalCapacity ?? 0)
         let free = Int64(rv?.volumeAvailableCapacity ?? 0)
-        let important = rv?.volumeAvailableCapacityForImportantUsage.map(Int64.init)
-        let opportunistic = rv?.volumeAvailableCapacityForOpportunisticUsage.map(Int64.init)
+        let important = rv?.volumeAvailableCapacityForImportantUsage.map { Int64($0) }
+        let opportunistic = rv?.volumeAvailableCapacityForOpportunisticUsage.map { Int64($0) }
         let diskInfo = command("/usr/sbin/diskutil", ["info", "-plist", "/"]) ?? ""
         let apfsInfo = command("/usr/sbin/diskutil", ["apfs", "list", "-plist"]) ?? ""
         let fs = diskInfo.localizedCaseInsensitiveContains("apfs") || apfsInfo.localizedCaseInsensitiveContains("apfs") ? "APFS (diskutil confirmed)" : "Not confirmed (see diagnostic details)"
