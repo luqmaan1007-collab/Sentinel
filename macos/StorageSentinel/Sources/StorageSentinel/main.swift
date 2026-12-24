@@ -27,7 +27,12 @@ struct Finding: Identifiable {
     }
 }
 
-struct FolderUsage: Identifiable {\n    let id: String\n    let bytes: Int64\n}\n\nstruct ScanReport {
+struct FolderUsage: Identifiable {
+    let id: String
+    let bytes: Int64
+}
+
+struct ScanReport {
     let date: Date
     let volumeName: String
     let fileSystem: String
@@ -257,7 +262,7 @@ struct DashboardView: View {
                     }.padding(4)
                 }
                 GroupBox("Largest common folders (approximate)") {
-                    ForEach(r.topFolders, id: \.0) { item in detailRow(item.0, item.1) }
+                    ForEach(r.topFolders) { item in detailRow(item.id, item.bytes) }
                 }
                 GroupBox("Scan limitations") {
                     VStack(alignment: .leading, spacing: 5) { ForEach(r.notes, id: \.self) { Text("• \( $0 )").font(.caption).foregroundStyle(.secondary) } }.padding(4)
