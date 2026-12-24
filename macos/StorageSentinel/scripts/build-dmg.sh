@@ -10,7 +10,7 @@ command -v xcrun >/dev/null || { echo "Xcode Command Line Tools are required." >
 rm -rf "$APP" "$DMG"
 mkdir -p "$DIST" "$APP/Contents/MacOS"
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
-swiftc -O -target arm64-apple-macos13.0 -sdk "$SDK" \
+swiftc -O -parse-as-library -target arm64-apple-macos13.0 -sdk "$SDK" \
   -framework SwiftUI -framework AppKit -framework Foundation -framework UniformTypeIdentifiers \
   "$SOURCE" -o "$APP/Contents/MacOS/StorageSentinel"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
