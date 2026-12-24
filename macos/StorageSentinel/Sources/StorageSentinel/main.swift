@@ -27,7 +27,7 @@ struct Finding: Identifiable {
     }
 }
 
-struct ScanReport {
+struct FolderUsage: Identifiable {\n    let id: String\n    let bytes: Int64\n}\n\nstruct ScanReport {
     let date: Date
     let volumeName: String
     let fileSystem: String
@@ -38,7 +38,7 @@ struct ScanReport {
     let trashCount: Int
     let trashBytes: Int64
     let trashReadable: Bool
-    let topFolders: [(String, Int64)]
+    let topFolders: [FolderUsage]
     let findings: [Finding]
     let notes: [String]
 }
@@ -130,10 +130,10 @@ enum Inspector {
         }
 
         let candidates = ["Desktop", "Documents", "Downloads", "Library", "Applications"]
-        var folders: [(String, Int64)] = []
+        var folders: [FolderUsage] = []
         for name in candidates {
             let url = name == "Applications" ? URL(fileURLWithPath: "/Applications") : home.appendingPathComponent(name)
-            if fm.fileExists(atPath: url.path) { folders.append((name, directorySize(url))) }
+            if fm.fileExists(atPath: url.path) { folders.append(FolderUsage(id: name, bytes: directorySize(url))) }
         }
         if let important, important > free + 1_000_000_000 {
             findings.append(.init(severity: .info, title: "macOS reports additional important-use capacity", detail: "Ordinary available: \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)); important-use available: \(ByteCountFormatter.string(fromByteCount: important, countStyle: .file)). macOS exposes different capacity measures for different purposes.", action: "Compare these values with System Settings → General → Storage.", repair: .storageSettings))
